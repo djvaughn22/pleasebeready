@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About PleaseBeReady",
   description:
-    "Friendly emergency preparedness — calm, practical, one small step at a time. Checklists and a daily readiness habit.",
+    "Practical household preparedness for everyone, whatever your budget or experience. Calm checklists, one small step at a time, and a daily readiness habit.",
 };
 
 const A = "#F97316";
@@ -16,7 +16,7 @@ export default function AboutPage() {
           About PleaseBeReady<span style={{ color: A }}>.com</span>
         </h1>
         <p style={{ fontSize: 15, lineHeight: 1.65, color: "#94a3b8", margin: "0 0 28px" }}>
-          PleaseBeReady is friendly emergency preparedness — no fear, no doomsday talk.
+          PleaseBeReady is practical household preparedness for everyone, whatever your budget or experience: calm, with no fear and no doomsday talk.
           Water, food, power, medical, documents, and a go-bag, one small step at a time.
         </p>
 
