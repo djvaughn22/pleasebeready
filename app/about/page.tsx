@@ -42,11 +42,12 @@ export default function AboutPage() {
         </p>
 
         <p style={{ fontSize: 13, lineHeight: 1.7, color: "#64748b", margin: 0 }}>
-          PleaseBeReady is an{" "}
-          <a href="https://openmirrorllc.com" style={{ color: A, textDecoration: "none" }}>
+          We built it to help ordinary families prepare for unexpected situations before they happen.{" "}
+          Created by{" "}
+          <a href="https://openmirrorllc.com/about-open-mirror" style={{ color: A, textDecoration: "none" }}>
             Open Mirror LLC
-          </a>{" "}
-          project.
+          </a>
+          .
         </p>
 
         {/* The footer's Contact and Disclaimer links land on these two
