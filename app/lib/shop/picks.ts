@@ -1,3 +1,5 @@
+import { COMMERCE_PAUSED } from "../commerce";
+import { itemById } from "../stockup/catalog";
 // Our exact products: one Amazon product per entry, by ASIN, for a catalog item.
 //
 // Rules:
@@ -54,7 +56,11 @@ export const addedOn = (p: Pick) => p.added ?? FIRST_ADDED;
 /** The day every entry below was checked. */
 export const CHECKED = "2026-10-30";
 
-export const roleText: Record<Role, string> = { pick: "Our pick", value: "Budget pick", upgrade: "Upgrade", alt: "Also good", bulk: "Bigger pack" };
+// Commerce pause (Dec 5 2026, lib/commerce.ts): no brand recommendations either. Labels and names
+// shown to visitors are generic; the verified brand names stay in this file as the record.
+export const roleText: Record<Role, string> = COMMERCE_PAUSED
+  ? { pick: "Example", value: "Lower-cost option", upgrade: "Sturdier option", alt: "Another option", bulk: "Bigger pack" }
+  : { pick: "Our pick", value: "Budget pick", upgrade: "Upgrade", alt: "Also good", bulk: "Bigger pack" };
 const roleOrder: Role[] = ["pick", "value", "alt", "bulk", "upgrade"];
 
 export const picks: Pick[] = [
@@ -299,6 +305,17 @@ export const picks: Pick[] = [
   { item: "toilet-paper", role: "pick", asin: "B095CN96JS", name: "Amazon Basics 2-ply toilet paper, 30 rolls", why: "30 big rolls in five packs of 6, so you restock less often.", use: "Restocking", via: "search", seen: "Amazon Basics 2-Ply Soft Toilet Paper, 30 Rolls (5 Packs of 6), 350 Sheets per Roll", checked: "2026-11-19", added: "2026-11-19", count: 30 },
   { item: "candles-and-lighter", role: "pick", asin: "B083DQB3D9", name: "BEAN LIEVE long thin birthday candles, 24 count", why: "24 tall, thin cake candles. Bring a lighter.", use: "Birthday cakes", via: "search", seen: "BEAN LIEVE 24-Count Birthday Candles - Long Thin Cake Candles (Gold)", checked: "2026-11-19", added: "2026-11-19", count: 1 },
 ];
+
+/** The brand name as verified, kept for the record while names shown are generic. */
+export const brandNameOf = new Map<Pick, string>(picks.map((p) => [p, p.name]));
+if (COMMERCE_PAUSED) for (const p of picks) p.name = genericName(p);
+
+/** "Bottled water, 24 × 16.9 oz": the catalog item's name plus any size in the brand name. */
+export function genericName(p: Pick): string {
+  const base = itemById(p.item)?.name ?? p.item.replace(/-/g, " ");
+  const size = brandNameOf.get(p)?.match(/\b\d[\d,.]*\s*(?:[-×x]\s*\d[\d,.]*\s*)?(?:-?(?:gallon|gal|oz|fl oz|liter|l|lb|lbs|pound|count|ct|pack|pk|piece|pc|mah|watt|w|hour|day|month|inch|in|ft|foot|feet)s?)\b/i)?.[0].trim();
+  return size && !base.toLowerCase().includes(size.split(/[\s-]/)[0].toLowerCase()) ? `${base}, ${size}` : base;
+}
 
 const byItem = new Map<string, Pick[]>();
 for (const p of picks) byItem.set(p.item, [...(byItem.get(p.item) ?? []), p]);

@@ -4,7 +4,7 @@
 // match on name, search words, notes and category.
 
 import { catalog, categories } from "../stockup/catalog";
-import { hasPick, picksFor } from "./picks";
+import { brandNameOf, hasPick, picksFor } from "./picks";
 import type { CatalogItem } from "../stockup/types";
 import { kits, type Kit } from "./kits";
 import { lanes, type Lane } from "./lanes";
@@ -125,7 +125,7 @@ function haystack(item: CatalogItem) {
   if (!h) {
     // Our exact products' names, so "midland" or "coleman" finds them. Matched as whole words and worth
     // less than the item's own name, so "PowerLock" or "wall power" doesn't make a tape measure a power item.
-    const brand = normalize(picksFor(item.id).map((p) => p.name).join(" "));
+    const brand = normalize(picksFor(item.id).map((p) => brandNameOf.get(p) ?? p.name).join(" "));
     const name = normalize(item.name);
     // What the item is: the last word of each "and"/"or" part before any "for" or "with"
     // ("Pet food and water bowls" → food, bowls; "First aid kit for the car" → kit).

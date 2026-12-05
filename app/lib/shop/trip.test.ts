@@ -406,7 +406,8 @@ describe("saving and the printed list", () => {
     let t = trip({ people: 4, days: 3, budget: 25 });
     t = withPrice(t, row(planTrip(t), "water-jugs")!.priceKey, 1.29);
     const text = tripText(planTrip(t));
-    expect(text).toContain("[ ] Drinking water: 12 jugs (12 gallons, single jugs) · Amazon: Pure Life purified water, 1-gallon jug · your price $1.29 each = $15.48");
+    expect(text).toMatch(/\[ \] Drinking water: 12 jugs \(12 gallons, single jugs\) · .* · your price \$1\.29 each = \$15\.48/);
+    expect(text).not.toContain("Pure Life"); // brand names paused Dec 5 2026
     expect(text).toContain("NEXT TRIP");
     expect(text).not.toMatch(/amazon\.com|tag=|https?:\/\//i);
   });

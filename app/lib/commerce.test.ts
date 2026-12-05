@@ -55,3 +55,17 @@ describe("analytics on share links", () => {
     expect(layout).not.toMatch(/<Script\s+src="https:\/\/www\.googletagmanager/);
   });
 });
+
+describe("no brand recommendations or shopping titles", () => {
+  it("shows generic names for every example product", async () => {
+    const { picks, brandNameOf } = await import("./shop/picks");
+    const { itemById } = await import("./stockup/catalog");
+    for (const p of picks) {
+      expect(p.name.startsWith(itemById(p.item)?.name ?? p.item.replace(/-/g, " ")), brandNameOf.get(p)).toBe(true);
+    }
+  });
+  it("guide titles are about preparing, not buying", async () => {
+    const { guides } = await import("./shop/guides");
+    for (const g of guides) expect(g.title).not.toMatch(/\b(buy|shop|stock up|deals?)\b/i);
+  });
+});

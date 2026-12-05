@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { AMAZON_TAG } from "../gear";
-import { picks } from "../shop/picks";
+import { brandNameOf, picks } from "../shop/picks";
 import { shopLink } from "../stockup/shop";
 import { itemById } from "../stockup/catalog";
 import { newPlan, parseStore } from "../stockup/storage";
@@ -163,10 +163,12 @@ describe("Food & Water bundle", () => {
     expect(t).toContain("[ ] Peanut butter: 1 pack of 2 (2 jars)");
     expect(t).toContain("Or 28 one-gallon jugs (5 six-packs) from any store.");
     // Every other product says how many to buy for the same amount.
-    expect(t).toContain("    or 7 packs of 12 — Campbell's Chunky savory vegetable soup, 12 × 18.8 oz");
-    expect(t).toContain("    or 2 jars — SKIPPY creamy peanut butter, one 40 oz jar");
+    expect(t).toContain("    or 7 packs of 12 — ");
+    expect(t).toContain("    or 2 jars — ");
+    expect(t).not.toMatch(/Campbell|SKIPPY/); // brand names paused Dec 5 2026
     const jugs = shoppingText(bundle(4, 7, [], "jugs"), "water");
-    expect(jugs).toContain("[ ] Gallon jugs: 28 jugs — e.g. Pure Life purified water, 1-gallon jug");
+    expect(jugs).toContain("[ ] Gallon jugs: 28 jugs — e.g. ");
+    expect(jugs).not.toContain("Pure Life");
     expect(jugs).toContain("Any store: 28 one-gallon jugs, or 5 six-packs of jugs.");
     expect(t).not.toMatch(/\$|price|free|best/i);
     const long = shoppingText(bundle(4, 30), "water");
@@ -187,7 +189,7 @@ describe("Food & Water bundle", () => {
   it("package counts match the product names", () => {
     for (const p of picks.filter((x) => x.count)) {
       if (p.count === 1) continue;
-      expect(p.name, p.asin).toMatch(new RegExp(`\\b${p.count}\\b`));
+      expect(brandNameOf.get(p), p.asin).toMatch(new RegExp(`\\b${p.count}\\b`));
     }
   });
 });

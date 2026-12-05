@@ -435,8 +435,10 @@ describe("guides", () => {
     expect(guides.length).toBeGreaterThanOrEqual(6);
     expect(new Set(guides.map((g) => g.slug)).size).toBe(guides.length);
     for (const g of guides) {
-      expect(kitBySlug(g.kit), g.slug).toBeDefined();
-      expect(guideForKit(g.kit)?.slug).toBe(g.slug);
+      if (g.kit) {
+        expect(kitBySlug(g.kit), g.slug).toBeDefined();
+        expect(guideForKit(g.kit)?.slug).toBe(g.slug);
+      }
       const ids = new Set(g.sources.map((s) => s.id));
       for (const s of g.sources) {
         expect(s.href).toMatch(/^https:\/\/www\.(ready\.gov|redcross\.org|cdc\.gov)\//);

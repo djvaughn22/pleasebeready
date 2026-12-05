@@ -1,4 +1,4 @@
-// Buying guides: what to get, how much, how to choose, how to store it, when to
+// Preparedness guides (Dec 5 2026: planning, not shopping): what to have, how much, how to choose, how to store it, when to
 // replace it, what people forget. Each ends at a kit.
 //
 // Rules for editing:
@@ -18,8 +18,8 @@ export type Guide = {
   title: string;
   /** Under the title on cards and in search results. */
   short: string;
-  /** The kit this guide leads to. */
-  kit: string;
+  /** The kit this guide leads to (optional: what-to-do guides have none). */
+  kit?: string;
   intro: string;
   sources: GuideSource[];
   sections: GuideSection[];
@@ -35,6 +35,8 @@ const S = {
   kit: { id: "kit", label: "Ready.gov: Build a Kit", href: "https://www.ready.gov/kit", read: READ, updated: "2026-07-01" },
   pets: { id: "pets", label: "Ready.gov: Pets and Animals", href: "https://www.ready.gov/pets", read: READ, updated: "2026-03-20" },
   food: { id: "food", label: "Ready.gov: Food", href: "https://www.ready.gov/food", read: READ, updated: "2026-03-12" },
+  advisories: { id: "advisories", label: "CDC: Drinking Water Advisories", href: "https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html", read: "2026-12-05" },
+  boil: { id: "boil", label: "CDC: Boil Water Advisory", href: "https://www.cdc.gov/natural-disasters/psa-toolkit/boil-water-advisory.html", read: "2026-12-05" },
 } satisfies Record<string, GuideSource>;
 
 export const guides: Guide[] = [
@@ -77,7 +79,7 @@ export const guides: Guide[] = [
     ],
   },
   {
-    slug: "power-outage", emoji: "🔌", title: "What to buy for a power outage", kit: "power-outage",
+    slug: "power-outage", emoji: "🔌", title: "Getting through a power outage", kit: "power-outage",
     short: "Light, charging, food and water, and staying safe with generators.",
     intro: "Most outages are short, but a storm can mean days. These are the supplies that matter, and the safety rules that go with them.",
     sources: [S.power, S.kit],
@@ -117,7 +119,7 @@ export const guides: Guide[] = [
     ],
   },
   {
-    slug: "winter-storm", emoji: "❄️", title: "Winter storm supplies for home and car", kit: "winter-storm",
+    slug: "winter-storm", emoji: "❄️", title: "Winter storms at home and in the car", kit: "winter-storm",
     short: "Warmth, light and food at home, a winter car kit, and the signs of frostbite.",
     intro: "Get ready before the first big storm: a few days of supplies at home, a car kit, and knowing when cold turns dangerous.",
     sources: [S.winter, S.car],
@@ -265,7 +267,7 @@ export const guides: Guide[] = [
     ],
   },
   {
-    slug: "emergency-food", emoji: "🥫", title: "Emergency food: what to stock", kit: "two-week-pantry",
+    slug: "emergency-food", emoji: "🥫", title: "Emergency food: what to keep", kit: "two-week-pantry",
     short: "No-cook food your family will eat, how to store it, and food safety after an outage.",
     intro: "Stock food that keeps without a fridge and needs little or no cooking, and that your family already likes.",
     sources: [S.food, S.kit, S.redcross],
@@ -299,6 +301,47 @@ export const guides: Guide[] = [
         "Food in the fridge is usually safe if the power was out 4 hours or less.",
         "Throw out meat, fish, eggs and leftovers that were above 40°F for 2 hours or more, and anything that touched floodwater.",
         "When in doubt, throw it out.",
+      ] },
+    ],
+  },
+  // Dec 5 2026: what to do, not what to buy.
+  {
+    slug: "boil-water-notice", emoji: "🚰", title: "What to do during a boil-water notice",
+    short: "Which water to boil, what's still safe, dishes, babies and pets, and what to do when it ends.",
+    intro: "A boil-water notice means germs may be in the tap water. Here is what to boil, what you can keep doing, and what to do when the notice is lifted. Your local water utility's instructions come first.",
+    sources: [S.advisories, S.boil],
+    sections: [
+      { heading: "Boil it right", from: ["boil"], points: [
+        "Bring tap water to a full rolling boil for 1 minute (3 minutes above 6,500 feet), then let it cool.",
+        "Boil it even if you have a filter.",
+        "Bottled water works too.",
+      ] },
+      { heading: "Use boiled or bottled water for", from: ["boil", "advisories"], points: [
+        "Drinking, cooking and preparing food.",
+        "Brushing teeth.",
+        "Baby formula: ready-to-use formula is best if you have it.",
+        "Ice: don't use ice or water from a refrigerator's dispenser; throw out ice made since the notice.",
+        "Pets' drinking water.",
+      ] },
+      { heading: "Usually fine as normal", from: ["boil", "advisories"], points: [
+        "Washing clothes.",
+        "Washing hands with soap and tap water, in most cases. Follow your local notice.",
+        "Showers and baths, as long as nobody swallows the water. Sponge-bathe babies and young children instead.",
+      ] },
+      { heading: "Dishes", from: ["boil"], points: [
+        "A dishwasher is fine if it has a sanitize cycle or a final rinse of at least 150°F.",
+        "By hand: wash and rinse, then soak for at least 1 minute in a gallon of water with 1 teaspoon of plain, unscented bleach. Let them air dry.",
+        "Paper plates make a short notice easier.",
+      ] },
+      { heading: "Boiling isn't enough when", from: ["advisories"], points: [
+        "The notice says do not drink or do not use. Boiling does not remove chemicals. Use bottled water and follow local officials.",
+      ] },
+      { heading: "When the notice ends", points: [
+        "Follow your utility's steps. Common ones: run cold taps for a few minutes, empty and refill the ice maker, and replace or flush water filters.",
+      ] },
+      { heading: "Plan ahead", points: [
+        "Keep 1 gallon per person per day stored so a notice is an inconvenience, not a scramble.",
+        "Sign up for your city or county's emergency alerts so you hear about notices quickly.",
       ] },
     ],
   },

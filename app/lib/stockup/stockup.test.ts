@@ -85,7 +85,8 @@ describe("shopping links", () => {
     const p = plan({ people: 4 });
     const s = suggest(itemById("camp-stove")!, p);
     const t = listText(p, [{ s, qty: 2, have: 1, got: false }]);
-    expect(t).toContain("[ ] Camp stove: 1 stove — Coleman Classic 2-burner stove with WindBlock panels · have 1");
+    expect(t).toMatch(/\[ \] Camp stove: 1 stove — .*· have 1/);
+    expect(t).not.toContain("Coleman"); // brand names paused Dec 5 2026
     expect(t).toContain("planning estimates");
     // An item on a search (the tent since Nov 20 2026) names no product.
     const tent = listText(p, [{ s: suggest(itemById("tent")!, p), qty: 2, have: 1, got: false }]);

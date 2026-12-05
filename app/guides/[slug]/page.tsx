@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
   const g = guideBySlug((await params).slug);
   if (!g) notFound();
-  const kit = kitBySlug(g.kit)!;
+  const kit = g.kit ? kitBySlug(g.kit) : undefined;
   const label = new Map(g.sources.map((s) => [s.id, s.label]));
   const read = g.sources.map((s) => s.read).sort().at(-1)!;
 
@@ -38,7 +38,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
         <Link href="/ready" className="pbr-edge mt-6 flex items-center justify-between gap-3 rounded-2xl border-2 bg-[#141d2e] p-4 transition hover:brightness-110">
           <span className="min-w-0">
-            <span className="block text-base font-black text-[#e8edf5]">{kit.emoji} Plan the amounts for your household</span>
+            <span className="block text-base font-black text-[#e8edf5]">{kit?.emoji ?? "💧"} Plan the amounts for your household</span>
             <span className="mt-0.5 block text-xs font-semibold text-[#94a3b8]">Water and food for your people and days, and a checklist you can save.</span>
           </span>
           <span aria-hidden className="text-lg font-black pbr-accent">→</span>
