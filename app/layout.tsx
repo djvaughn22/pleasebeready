@@ -42,15 +42,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ClickMeasure />
         {children}
         <OpenMirrorFooter />
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-6GR2LFSSW1"
-          strategy="afterInteractive"
-        />
+        {/* Dec 5 2026: no analytics at all (not even the script request) on a visit opened from a
+            #plan= share link, which carries someone's list. Same rule as iDontCry family links. */}
+        {/* Read the address before the app can clear the fragment after importing a list. */}
+        <Script id="share-visit" strategy="beforeInteractive">{`window.__pbrShareVisit = /^#plan=/.test(location.hash);`}</Script>
         <Script id="google-analytics" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
+          {`(function(){
+            if (window.__pbrShareVisit || /^#plan=/.test(location.hash)) return;
+            var s = document.createElement('script');
+            s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-6GR2LFSSW1';
+            document.head.appendChild(s);
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function(){dataLayer.push(arguments);};
             gtag('js', new Date());
-            gtag('config', 'G-6GR2LFSSW1');`}
+            gtag('config', 'G-6GR2LFSSW1');
+          })();`}
         </Script>
       </body>
     </html>

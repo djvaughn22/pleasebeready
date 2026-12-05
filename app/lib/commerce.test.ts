@@ -45,3 +45,13 @@ describe("commerce pause", () => {
         expect(cartAllowed({ deploy, host, flag: true })).toBe(false);
   });
 });
+
+describe("analytics on share links", () => {
+  it("loads no analytics when a #plan= share link is opened", () => {
+    const layout = readFileSync("app/layout.tsx", "utf8");
+    expect(layout).toContain("if (window.__pbrShareVisit || /^#plan=/.test(location.hash)) return;");
+    expect(layout).toContain('<Script id="share-visit" strategy="beforeInteractive">');
+    expect(layout.indexOf("#plan=")).toBeLessThan(layout.indexOf("googletagmanager.com"));
+    expect(layout).not.toMatch(/<Script\s+src="https:\/\/www\.googletagmanager/);
+  });
+});
