@@ -1,4 +1,5 @@
 "use client";
+import { COMMERCE_PAUSED } from "../../lib/commerce";
 
 // "Review my Amazon list": this trip's products for Amazon with the exact package count of each and
 // one link per product, then what stays on the local list, then download or copy. Every link is one
@@ -47,6 +48,7 @@ export function ListButtons({ plan }: { plan: TripPlan }) {
 }
 
 export default function TripAmazon({ plan, cart }: { plan: TripPlan; cart: boolean }) {
+  if (COMMERCE_PAUSED) return null;
   const list = amazonList(plan);
   const url = cart ? cartUrl(list.cart) : null;
   const byKey = new Map(plan.rows.map((r) => [r.key, r]));

@@ -202,7 +202,7 @@ export default function FoodWaterBundle({ people, days, goal: wanted, only, way:
       )}
 
       <p className={`mt-4 ${muted}`}>
-        Each button opens one product on Amazon. We can’t see its stock, and grocery listings can depend on your delivery area: if one is out, use another choice under it (it says how many to buy for the same amount), search similar, or take the list to any store. 1 gallon of water per person per day (<a href={sources["rg-water"].href} target="_blank" rel="noopener noreferrer" className="underline">Ready.gov</a>); more for hot weather, nursing or illness.
+        Product names are examples of the right size and type: any store and any brand with the same amounts works. 1 gallon of water per person per day (<a href={sources["rg-water"].href} target="_blank" rel="noopener noreferrer" className="underline">Ready.gov</a>); more for hot weather, nursing or illness.
         {" "}A person-day is a day of food for one person, counted as 2,000 calories.
       </p>
       <p className="mt-3 text-sm font-black">

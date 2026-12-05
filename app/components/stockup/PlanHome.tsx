@@ -2,9 +2,7 @@
 
 // Saved plans (open, reuse, delete) and the occasions to start a new one.
 
-import Link from "next/link";
 import { useState } from "react";
-import { kits } from "../../lib/shop/kits";
 import { DURATIONS, MAX_PEOPLE, durationLabel, planSummary } from "../../lib/stockup/calc";
 import { occasions } from "../../lib/stockup/catalog";
 import type { OccasionId, Plan } from "../../lib/stockup/types";
@@ -87,9 +85,6 @@ export default function PlanHome({ api, onOpen, onCreate }: {
       <section aria-labelledby="start-title">
         <h2 id="start-title" className="mb-1 text-xl font-black">Or plan for something else</h2>
         <p className={`mb-4 ${muted}`}>Pick what you are getting ready for. You can rename it and change everything after.</p>
-        <Link href="/kits" className={`${inset} mb-5 flex items-center justify-between gap-3 p-3 text-sm font-black text-[#e8edf5] transition hover:border-[#F97316]`}>
-          <span>🧰 Or start from one of {kits.length} ready-made kits</span><span aria-hidden className="pbr-accent">→</span>
-        </Link>
         {(["Weather and emergencies", "Everyday", "Events and trips", "Life changes"] as const).map((g) => (
           <div key={g} className="mb-5">
             <h3 className={`mb-2 ${label}`}>{g}</h3>

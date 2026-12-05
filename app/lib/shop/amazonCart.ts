@@ -1,3 +1,4 @@
+import { COMMERCE_PAUSED } from "../commerce";
 // This trip on Amazon: which products go there, how many packages of each, and what stays on the
 // local list. Two ways out, never more:
 //
@@ -132,6 +133,7 @@ const LIVE_HOST = /(^|\.)pleasebeready\.com$/i;
  * build that isn't production and a host that isn't the live site. Default: no.
  */
 export function cartAllowed(o: { market?: string; deploy: string | undefined; host: string; flag: boolean }): boolean {
+  if (COMMERCE_PAUSED) return false; // Commerce pause: no flag or host turns the cart on.
   const m = MARKETS[o.market ?? "US"];
   if (!m) return false;
   if (m.verified) return true;

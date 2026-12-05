@@ -80,8 +80,8 @@ export default function ListView({ plan, api, onIdeas }: { plan: Plan; api: Plan
     return (
       <div className={`${card} p-6 text-center`}>
         <p className="text-base font-black">Nothing saved yet</p>
-        <p className={`mt-1 ${muted}`}>Tap “+ List” on anything in the shop, or “Save all” for a whole category.</p>
-        <button type="button" className={`${btnPrimary} mt-4`} onClick={onIdeas}>Go to the shop</button>
+        <p className={`mt-1 ${muted}`}>Tap “+ List” on anything you need, or “Save all” for a whole category.</p>
+        <button type="button" className={`${btnPrimary} mt-4`} onClick={onIdeas}>See what you need</button>
       </div>
     );
   }
@@ -133,7 +133,7 @@ export default function ListView({ plan, api, onIdeas }: { plan: Plan; api: Plan
           </details>
         </div>
 
-        <GoodToKnow> Each button opens one item on Amazon in a new tab; there is no combined cart. Tick items off as you buy them, here or at any store.</GoodToKnow>
+        <GoodToKnow> Tick items off as you get them, at any store, and mark them ready once they are put away.</GoodToKnow>
 
         {groups.map(({ c, rows }) => (
           <section key={c.id} aria-labelledby={`list-${c.id}`}>

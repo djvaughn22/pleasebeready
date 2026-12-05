@@ -39,7 +39,7 @@ function PlanScreen({ plan, api, tab, setTab }: {
   const onList = Object.keys(plan.list).length;
   const left = useMemo(() => countLeft(plan), [plan]);
   const tabs: { id: Tab; text: string }[] = [
-    { id: "ideas", text: "🛒 Shop" },
+    { id: "ideas", text: "🧾 What you need" },
     { id: "list", text: `My list (${left ? `${left} to buy` : onList})` },
     { id: "plan", text: "⚙️ List details" },
   ];

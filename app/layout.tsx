@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://pleasebeready.com"),
   title: { default: "PleaseBeReady", template: "%s | PleaseBeReady" },
   description:
-    "Shopping lists for whatever is coming: power outages, winter storms, a new puppy, a teen's first car, camping, parties and more. Ready-made kits, Amazon links, and lists saved on your device.",
+    "Household emergency plans, food and water amounts, checklists and practical guidance for power outages, boil-water notices, storms, travel and everyday readiness. Plans stay on your device.",
   openGraph: { siteName: "PleaseBeReady", type: "website", locale: "en_US" },
   // Google Search Console ownership for https://pleasebeready.com/ (Nov 22 2026). The value is
   // public by design; removing it un-verifies the property. Not analytics: it sends nothing.
@@ -28,14 +28,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           site="PleaseBeReady.com"
           accent="#F97316"
           links={[
-            { emoji: "🔎", name: "Shop", href: "/" },
+            { emoji: "🏠", name: "Home", href: "/" },
             { emoji: "✔️", name: "Get Ready", href: "/ready" },
             { emoji: "📝", name: "Household plan", href: "/household-plan" },
-            { emoji: "🧰", name: "Kits", href: "/kits" },
             { emoji: "⭐", name: "My Ready Lists", href: "/lists" },
-            { emoji: "🛒", name: "Shop by need", href: "/shop" },
             { emoji: "📖", name: "Guides", href: "/guides" },
-            { emoji: "👟", name: "Compare shoes and boots", href: "/footwear" },
             { emoji: "✅", name: "Emergency checklist", href: "/checklist" },
             { emoji: "🌅", name: "Daily Readiness Check", href: "/today" },
             { emoji: "📚", name: "Preparedness Bookshelf", href: "/books" },

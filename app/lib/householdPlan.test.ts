@@ -122,7 +122,7 @@ describe("household plan page", () => {
 
   test("people can find it: menu, home, the checklist's plan area and the sitemap", () => {
     expect(read("layout.tsx")).toContain('{ emoji: "📝", name: "Household plan", href: "/household-plan" }');
-    expect(read("page.tsx")).toContain('href="/household-plan"');
+    expect(read("page.tsx")).toContain('href: "/household-plan"');
     expect(read("checklist/page.tsx")).toContain('a.id === "plan"');
     expect(read("sitemap.ts")).toContain('"/household-plan"');
   });

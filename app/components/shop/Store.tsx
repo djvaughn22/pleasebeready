@@ -1,4 +1,5 @@
 "use client";
+import { COMMERCE_PAUSED } from "../../lib/commerce";
 
 // Storefront pieces: product tiles (one exact product each, with Save and Shop
 // on Amazon), and a budget-to-upgrade comparison for items that have more than
@@ -60,7 +61,7 @@ export function ProductTile({ pick, tag }: { pick: Pick; tag?: string }) {
         <h3 className="line-clamp-2 min-h-[2.5rem] text-sm font-black leading-5 text-[#e8edf5]">{pick.name}</h3>
         <p className="line-clamp-2 min-h-[2.5rem] text-xs font-semibold leading-5 text-[#94a3b8]">{pick.why}</p>
         <div className="mt-auto pt-2">
-          {own ? (
+          {COMMERCE_PAUSED ? null : own ? (
             <a href={amazonUrl(pick.asin)} target="_blank" rel="noopener noreferrer sponsored"
               data-measure="shop" data-measure-label={`${item.cat}-${pick.role}-${item.id}`}
               aria-label={`Shop on Amazon: ${pick.name} (product page, opens in a new tab)`}
@@ -81,6 +82,7 @@ const ORDER: Role[] = ["value", "pick", "alt", "bulk", "upgrade"];
 export function CompareCard({ id }: { id: string }) {
   const item = itemById(id);
   if (!item) return null;
+  if (COMMERCE_PAUSED) return null;
   const options = [...picksFor(id)].sort((a, b) => ORDER.indexOf(a.role) - ORDER.indexOf(b.role));
   const color = lanesFor(item)[0]?.color ?? "#F97316";
   return (

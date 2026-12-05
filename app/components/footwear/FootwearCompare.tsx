@@ -1,4 +1,5 @@
 "use client";
+import { COMMERCE_PAUSED } from "../../lib/commerce";
 
 // Compare shoes and boots on four things — tread, traction, miles, price —
 // using only what a source states (app/lib/footwear/catalog.ts). Miles and
@@ -229,12 +230,12 @@ export default function FootwearCompare() {
                   </Row>
                 )}
               </dl>
-              <a href={amazonSearchUrl(s.search)} target="_blank" rel="noopener noreferrer sponsored"
+              {!COMMERCE_PAUSED && <a href={amazonSearchUrl(s.search)} target="_blank" rel="noopener noreferrer sponsored"
                 data-measure="shop" data-measure-label={`footwear-s-${s.id}`}
                 className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-black text-[#0b1220] transition hover:opacity-90"
                 style={{ background: A }}>
                 Search Amazon for this pair ↗
-              </a>
+              </a>}
             </li>
           );
         })}

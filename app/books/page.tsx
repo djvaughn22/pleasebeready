@@ -4,7 +4,7 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AMAZON_DISCLOSURE, amazonBookUrl, audibleSearchUrl, coverUrl, LIBBY_APP_URL, openLibraryUrl, OVERDRIVE_FIND_LIBRARY_URL, readNotReadUrl } from "../lib/bookLinks";
+import { coverUrl, LIBBY_APP_URL, openLibraryUrl, OVERDRIVE_FIND_LIBRARY_URL, readNotReadUrl } from "../lib/bookLinks";
 import { BOOKS, booksByCategory, CATEGORY_LABELS, type PrepBook, type ReadinessCategory } from "../lib/books";
 
 export const metadata: Metadata = {
@@ -82,26 +82,7 @@ function BookCard({ book }: { book: PrepBook }) {
           <span>🏛️ Find at my library (Libby)</span>
           <span>→</span>
         </a>
-        <a
-          href={amazonBookUrl(book)}
-          target="_blank"
-          rel="sponsored nofollow noopener"
-          className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-[#26324c] px-4 py-2.5 text-sm font-bold text-[#e8edf5]"
-        >
-          <span>🛒 Buy on Amazon</span>
-          <span>→</span>
-        </a>
-        {book.hasKnownAudiobook && (
-          <a
-            href={audibleSearchUrl(book)}
-            target="_blank"
-            rel="sponsored nofollow noopener"
-            className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-[#26324c] px-4 py-2.5 text-sm font-bold text-[#e8edf5]"
-          >
-            <span>🎧 Search Audible</span>
-            <span>→</span>
-          </a>
-        )}
+        {/* Amazon and Audible purchase links are paused (lib/commerce.ts); library links stay. */}
       </div>
 
       <Link href={readNotReadUrl(book)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-xs font-semibold hover:underline" style={{ color: A }}>
@@ -147,7 +128,6 @@ export default async function BooksPage({ searchParams }: { searchParams: Promis
           <Link href="/" className="font-black" style={{ color: A }}>
             ← Back to Get Ready
           </Link>
-          <p className="max-w-md text-xs font-semibold leading-5 text-[#94a3b8]">{AMAZON_DISCLOSURE}</p>
         </div>
       </div>
     </main>

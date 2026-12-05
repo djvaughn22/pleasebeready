@@ -14,7 +14,6 @@ const A = "#F97316";
 // mistaken for something else. (2026-10-17, owner: no free/paid framing.)
 const lanes = [
   { title: "Checklists and tools", text: "Emergency checklists with official guide links and a supply calculator. No account needed." },
-  { title: "Gear picks 🛒", text: "Optional Amazon links, folded under each section. They may earn us a commission." },
 ];
 
 export const metadata: Metadata = {
@@ -33,9 +32,9 @@ export default function ChecklistPage() {
           <p className="max-w-2xl text-base font-semibold leading-7 text-[#94a3b8]">
             Start with one small step, work out how much water and food you need, then check off the eleven areas.
           </p>
-          <Link href="/kits"
+          <Link href="/household-plan"
             className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#F97316] bg-[#F97316] px-5 py-3 text-base font-black text-[#0b1220] transition hover:brightness-110">
-            🧰 Shop a ready-made kit <span aria-hidden>→</span>
+            📝 Make a household plan <span aria-hidden>→</span>
           </Link>
         </section>
 
@@ -115,9 +114,6 @@ export default function ChecklistPage() {
           <p className="mx-auto max-w-xl text-xs font-semibold leading-6 text-[#94a3b8]">
             General preparedness information, not professional or medical advice. In any emergency, call your local
             emergency number and follow official guidance from local authorities.
-          </p>
-          <p className="mx-auto mt-3 max-w-xl text-xs font-semibold leading-6 text-[#94a3b8]">
-            As an Amazon Associate, PleaseBeReady earns from qualifying purchases.
           </p>
         </div>
 

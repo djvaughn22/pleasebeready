@@ -1,3 +1,4 @@
+import { COMMERCE_PAUSED } from "../../lib/commerce";
 // The way out beside an exact product: the other products we checked for the
 // same item, each with its own package count for the same amount, and a
 // labelled Amazon search for similar ones. The site can't see Amazon's live
@@ -21,7 +22,7 @@ const quiet = "inline-flex min-h-10 items-center text-xs font-bold text-[#94a3b8
 /** "Search similar on Amazon: “aa batteries 48 pack” ↗". `short` drops the words, for tiles. Nothing when the main button is already a search. */
 export default function BackupLink({ item, short }: { item: CatalogItem; short?: boolean }) {
   const b = backupLink(item);
-  if (!b) return null;
+  if (!b || COMMERCE_PAUSED) return null;
   return (
     <a href={b.url} target="_blank" rel="noopener noreferrer sponsored"
       data-measure="shop" data-measure-label={`${item.cat}-b-${item.id}`}
@@ -46,6 +47,7 @@ export function LocalNote({ item, need }: { item: CatalogItem; need: number }) {
 export function MoreChoices({ item, need = 0, chosen, onChoose }: { item: CatalogItem; need?: number; chosen?: string; onChoose?: (asin: string | undefined) => void }) {
   const offers = offersFor(item.id, need, chosen).slice(1);
   const ours = picksFor(item.id)[0];
+  if (COMMERCE_PAUSED) return null;
   return (
     <div className="flex flex-col gap-1.5 print:hidden">
       {offers.length > 0 && (

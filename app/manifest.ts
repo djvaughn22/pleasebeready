@@ -7,11 +7,11 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "PleaseBeReady",
     short_name: "PleaseBeReady",
     description:
-      "Shopping lists for whatever is coming: kits with amounts for your group, Amazon links, and lists saved on your device.",
+      "Household emergency plans, food and water amounts and checklists. Plans stay on your device.",
     start_url: "/",
     shortcuts: [
       { name: "My Ready Lists", short_name: "Lists", url: "/lists" },
-      { name: "Kits", short_name: "Kits", url: "/kits" },
+      { name: "Emergency checklist", short_name: "Checklist", url: "/checklist" },
     ],
     display: "standalone",
     orientation: "portrait",

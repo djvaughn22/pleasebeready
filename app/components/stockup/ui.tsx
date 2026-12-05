@@ -55,15 +55,14 @@ export function PriorityTag({ pri }: { pri: keyof typeof priText }) {
   return <span className={`rounded-md border px-1.5 py-0.5 text-[0.65rem] font-black uppercase tracking-wider ${tone}`}>{priText[pri]}</span>;
 }
 
-/** The commission notice, shown beside shopping actions. */
+/** A short note beside lists: names are examples; any store works. */
 export function GoodToKnow({ children }: { children?: ReactNode }) {
   return (
     <aside aria-label="Good to know" className={`${inset} px-4 py-3`}>
       <p className="text-xs font-black text-[#e8edf5]">Good to know</p>
       <p className={`mt-1 ${muted}`}>
-        Shop links go to Amazon. As an Amazon Associate, PleaseBeReady earns from qualifying purchases, and Open Mirror LLC may
-        earn a commission at no extra cost to you. We can’t see Amazon’s stock or prices, so if something is sold out, use the search
-        link under it. Buy wherever you like; the list works anywhere.
+        Product names are examples of the right size and type. Any store and any brand with the same amounts works,
+        and the list works anywhere.
         {children}
       </p>
     </aside>

@@ -9,7 +9,7 @@ const cited = new Set(["rc-kit", "rg-kit", "rg-water", "rg-food", "rg-pets", "rg
 export const metadata: Metadata = {
   title: "My Ready Lists",
   description:
-    "Your saved shopping lists for any situation: amounts for your group, Amazon links, bought and ready marks, notes, sharing and printing. Lists stay on your device; no account needed.",
+    "Your saved readiness lists for any situation: amounts for your group, got-it and ready marks, notes, sharing and printing. Lists stay on your device; no account needed.",
   alternates: { canonical: "/lists" },
 };
 

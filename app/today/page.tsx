@@ -1,3 +1,4 @@
+import { COMMERCE_PAUSED } from "../lib/commerce";
 // Permanent Instagram bio link: pleasebeready.com/today — always shows the
 // current Daily Readiness Check. Deterministic, so it never breaks and
 // always matches the day's Instagram post.
@@ -49,7 +50,7 @@ export default function TodayPage() {
           <h2 className="mt-4 text-2xl font-black leading-tight sm:text-3xl">{task.title}</h2>
           <p className="mt-4 text-base font-semibold leading-7 text-[#94a3b8]">{task.detail}</p>
 
-          {task.gear ? (
+          {task.gear && !COMMERCE_PAUSED ? (
             <>
               <p className="mt-6 text-[0.6rem] font-black uppercase tracking-[0.14em] text-[#94a3b8]">
                 Optional product · Some product links may earn Open Mirror LLC a commission at no extra cost to you.
@@ -78,14 +79,11 @@ export default function TodayPage() {
 
         <div className="mt-8 flex flex-col items-center gap-3 text-center">
           <Link href="/" className="font-black" style={{ color: A }}>
-            See the full checklists and all the gear →
+            See the full checklists →
           </Link>
           <p className="max-w-md text-xs font-semibold leading-5 text-[#94a3b8]">
             A new task appears every day at midnight Central Time. This page
             always matches the day&apos;s Instagram post.
-          </p>
-          <p className="max-w-md text-xs font-semibold leading-5 text-[#94a3b8]">
-            As an Amazon Associate, PleaseBeReady earns from qualifying purchases.
           </p>
         </div>
       </div>

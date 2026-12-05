@@ -69,17 +69,17 @@ describe("homepage honesty and privacy", () => {
   // The checklist was the home page until Oct 30, 2026; both carry the same notices.
   const page = read("page.tsx");
   const checklist = read("checklist/page.tsx");
-  const shopPages = [page, checklist, read("kits/[slug]/page.tsx"), read("shop/[lane]/page.tsx"), read("search/page.tsx")];
-
-  test("keeps the safety disclaimer and the Amazon Associate disclosure", () => {
+  // Commerce pause (Dec 5 2026, lib/commerce.ts): no store links on these pages, so no
+  // Associate disclosure either. The redirected store pages keep theirs in the code.
+  test("keeps the safety disclaimer and drops the shopping disclosure", () => {
     for (const p of [page, checklist]) expect(p).toContain("not professional or medical advice");
-    for (const p of shopPages) expect(p).toContain("As an Amazon Associate, PleaseBeReady earns from qualifying purchases.");
+    for (const p of [page, checklist]) expect(p).not.toContain("As an Amazon Associate");
   });
 
   // 2026-10-17 (owner): no free/paid/price framing on the site for now.
   test("talks about what is here, not about paid tools or prices", () => {
     expect(checklist).toContain("Checklists and tools");
-    for (const p of shopPages) expect(p).not.toMatch(/Paid tools|its price|\bFree help\b|\$\d/);
+    for (const p of [page, checklist]) expect(p).not.toMatch(/Paid tools|its price|\bFree help\b|\$\d/);
   });
 
   test("gear links carry the commission note and rel=sponsored", () => {

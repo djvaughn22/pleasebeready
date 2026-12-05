@@ -25,9 +25,8 @@ export default function AboutPage() {
           <li>Pick what you&apos;re getting ready for and do one small step today.</li>
           <li>Work through calm, practical checklists for each area of readiness. Check marks stay on your device.</li>
           <li>Work out how much water and food your household needs.</li>
-          <li>Plan a stock-up for any group and occasion, adjust the amounts, and shop the list. Plans stay on your device.</li>
+          <li>Plan a stock-up for any group and occasion, adjust the amounts, and print or share the list. Plans stay on your device.</li>
           <li>Do one small readiness task a day with the Daily Readiness Check.</li>
-          <li>See optional gear, clearly marked 🛒 — never required to be prepared.</li>
         </ul>
 
         <h2 style={{ fontSize: 17, fontWeight: 900, margin: "0 0 8px" }}>Good to know</h2>
@@ -35,10 +34,8 @@ export default function AboutPage() {
           No account needed. The checklists are general preparedness information —
           official guidance from sources like Ready.gov, FEMA, the Red Cross, and the CDC takes
           priority, and this is not professional, medical, or emergency-response advice. In an
-          emergency, follow official local guidance. Some optional product links are affiliate
-          links: as an Amazon Associate, PleaseBeReady earns from qualifying purchases, and Open
-          Mirror LLC may earn a commission at no extra cost to you. The site uses Google Analytics to count visits. It also counts a few anonymous actions (which
-          need, guide, or gear link was picked; which kind of plan was started; when items are added to a list; which shop link was opened), except in browsers that ask not to be tracked. Nothing you type is sent. Plan names and amounts are not sent either.
+          emergency, follow official local guidance. Product shopping links are paused: the site names supplies and amounts but does not link to stores. The site uses Google Analytics to count visits. It also counts a few anonymous actions (which
+          need, guide, or gear link was picked; which kind of plan was started; when items are added to a list), except in browsers that ask not to be tracked. Nothing you type is sent. Plan names and amounts are not sent either.
         </p>
 
         <p style={{ fontSize: 13, lineHeight: 1.7, color: "#64748b", margin: 0 }}>

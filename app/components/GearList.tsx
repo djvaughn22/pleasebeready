@@ -1,3 +1,4 @@
+import { COMMERCE_PAUSED } from "../lib/commerce";
 import { amazonSearchUrl, amazonUrl, type GearItem } from "../lib/gear";
 import { backupQuery } from "../lib/shop/backups";
 import { pickByAsin } from "../lib/shop/picks";
@@ -7,6 +8,7 @@ const A = "#F97316";
 // Optional gear stays folded away so the free checklist reads first.
 // The disclosure travels with the links, not only at the bottom of the page.
 export default function GearList({ gear, label = "Optional gear" }: { gear: GearItem[]; label?: string }) {
+  if (COMMERCE_PAUSED) return null;
   if (gear.length === 0) return null;
   return (
     <details className="group rounded-xl border border-[#26324c] bg-[#0c1220]">

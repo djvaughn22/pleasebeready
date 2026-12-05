@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd, { SITE, breadcrumbs } from "../../components/JsonLd";
-import { KitCard } from "../../components/shop/Tiles";
 import { guideBySlug, guides } from "../../lib/shop/guides";
 import { kitBySlug } from "../../lib/shop/kits";
 
@@ -37,10 +36,10 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <p className="mt-2 max-w-2xl text-base font-semibold leading-7 text-[#94a3b8]">{g.intro}</p>
         <p className="mt-2 text-xs font-semibold text-[#94a3b8]">Sources read {day(read)}.</p>
 
-        <Link href={`/kits/${kit.slug}`} className="pbr-edge mt-6 flex items-center justify-between gap-3 rounded-2xl border-2 bg-[#141d2e] p-4 transition hover:brightness-110">
+        <Link href="/ready" className="pbr-edge mt-6 flex items-center justify-between gap-3 rounded-2xl border-2 bg-[#141d2e] p-4 transition hover:brightness-110">
           <span className="min-w-0">
-            <span className="block text-base font-black text-[#e8edf5]">{kit.emoji} Shop the {kit.title.toLowerCase()}</span>
-            <span className="mt-0.5 block text-xs font-semibold text-[#94a3b8]">Amounts for your group, Amazon links, and a list you can save.</span>
+            <span className="block text-base font-black text-[#e8edf5]">{kit.emoji} Plan the amounts for your household</span>
+            <span className="mt-0.5 block text-xs font-semibold text-[#94a3b8]">Water and food for your people and days, and a checklist you can save.</span>
           </span>
           <span aria-hidden className="text-lg font-black pbr-accent">→</span>
         </Link>
@@ -71,10 +70,6 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </ul>
         </section>
 
-        <section aria-labelledby="next-title" className="mt-10">
-          <h2 id="next-title" className="mb-3 text-lg font-black">Shop it</h2>
-          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3"><li><KitCard kit={kit} /></li></ul>
-        </section>
 
         <p className="mx-auto mt-10 max-w-xl text-center text-xs font-semibold leading-6 text-[#94a3b8]">
           General preparedness information, not professional or medical advice. In any emergency, call your local emergency number and follow official guidance from local authorities.

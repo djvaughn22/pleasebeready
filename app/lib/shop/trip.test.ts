@@ -343,7 +343,7 @@ describe("Amazon list and cart link", () => {
   it("is off by default, never on the live site or a production build", () => {
     expect(MARKETS.US.verified).toBe(false);
     expect(cartAllowed({ deploy: "preview", host: "pleasebeready-abc.vercel.app", flag: false })).toBe(false);
-    expect(cartAllowed({ deploy: "preview", host: "pleasebeready-abc.vercel.app", flag: true })).toBe(true);
+    expect(cartAllowed({ deploy: "preview", host: "pleasebeready-abc.vercel.app", flag: true })).toBe(false); // commerce pause (lib/commerce.ts): the cart never shows
     expect(cartAllowed({ deploy: "production", host: "pleasebeready-abc.vercel.app", flag: true })).toBe(false);
     expect(cartAllowed({ deploy: "preview", host: "pleasebeready.com", flag: true })).toBe(false);
     expect(cartAllowed({ deploy: "preview", host: "www.pleasebeready.com", flag: true })).toBe(false);

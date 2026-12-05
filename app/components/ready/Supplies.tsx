@@ -1,4 +1,5 @@
 "use client";
+import { COMMERCE_PAUSED } from "../../lib/commerce";
 
 // Water and food on the Get Ready plan: needed, ready, remaining, and the
 // ways to fill the gap with one tap each. Counting lives in lib/ready/supplies.ts.
@@ -51,7 +52,7 @@ function Way({ id, title, qty, tag, actions }: { id: string; title: string; qty:
         <p className={muted}>
           {pick ? pick.name : `Any brand · ${item.q ?? item.name}`}{tag ? ` · ${tag}` : ""}
         </p>
-        {others.length > 0 && (
+        {!COMMERCE_PAUSED && others.length > 0 && (
           <p className="flex flex-wrap gap-x-3 text-xs font-black print:hidden">
             {others.map((o) => (
               <a key={o.asin} href={amazonUrl(o.asin)} target="_blank" rel="noopener noreferrer sponsored" data-measure="shop" data-measure-label={`${item.cat}-${o.role}-${id}`}

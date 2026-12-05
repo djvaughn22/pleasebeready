@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { PAUSED_ROUTES } from "./app/lib/commerce";
 
 const nextConfig: NextConfig = {
   // Which kind of build this is ("production" on Vercel's production builds, "preview" on
@@ -22,7 +23,12 @@ const nextConfig: NextConfig = {
   // The stock-up planner is now My Ready Lists. Query strings (?start=, utm_…) pass
   // through, and browsers keep the #plan= share fragment across the redirect.
   async redirects() {
-    return [{ source: "/planner", destination: "/lists", permanent: true }];
+    return [
+      { source: "/planner", destination: "/lists", permanent: true },
+      // Commerce pause (Dec 5 2026): store pages go to planning pages. Temporary (307) so
+      // search engines keep no permanent record, and resuming is a code change.
+      ...PAUSED_ROUTES.map((r) => ({ ...r, permanent: false })),
+    ];
   },
 };
 

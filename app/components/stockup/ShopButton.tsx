@@ -1,3 +1,4 @@
+import { COMMERCE_PAUSED } from "../../lib/commerce";
 // The Amazon button for one item: our exact product when there is one
 // ("Shop on Amazon", solid), otherwise a tagged Amazon search ("Search Amazon",
 // outlined, so the two never look alike). Counted through the site's GA
@@ -17,6 +18,7 @@ export default function ShopButton({ item, big, tile, chosen }: { item: CatalogI
   const look = exact
     ? "border-[#F97316] bg-[#F97316] text-[#0b1220]"
     : "border-[#F97316] bg-transparent pbr-accent";
+  if (COMMERCE_PAUSED) return null;
   return (
     <a href={link.url} target="_blank" rel="noopener noreferrer sponsored"
       data-measure="shop" data-measure-label={`${item.cat}-${exact ? "p" : "s"}-${item.id}`}

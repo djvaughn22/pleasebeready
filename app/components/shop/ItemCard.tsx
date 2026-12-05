@@ -1,4 +1,5 @@
 "use client";
+import { COMMERCE_PAUSED } from "../../lib/commerce";
 
 // One product card, the same everywhere: the exact product we picked (brand
 // and model, why, what it suits) or the plain item with its Amazon search,
@@ -97,7 +98,7 @@ function ItemCard({ item, s, compact, minor }: { item: CatalogItem; s?: Suggesti
           {rule && !compact && <p className={muted}>{rule}</p>}
           {main && item.note && !compact && <p className={`mt-1 ${muted}`}>{item.note}</p>}
           {!main && item.q && item.q.toLowerCase() !== item.name.toLowerCase() && (
-            <p className={`mt-1 ${muted}`}>Amazon search: “{item.q}”</p>
+            <p className={`mt-1 ${muted}`}>Look for: “{item.q}”</p>
           )}
         </div>
       </div>
@@ -112,7 +113,7 @@ function ItemCard({ item, s, compact, minor }: { item: CatalogItem; s?: Suggesti
       </div>
       <BackupLink item={item} short={compact} />
       {!compact && !localFirst(item.id) && <LocalNote item={item} need={s && !varies ? s.qty : 0} />}
-      {!compact && others.length > 0 && (
+      {!COMMERCE_PAUSED && !compact && others.length > 0 && (
         <ul aria-label={`Other choices for ${item.name}`} className="flex flex-col gap-2 border-t border-[#26324c] pt-2.5 print:hidden">
           {others.map((o) => (
             <li key={o.asin} className="text-xs leading-5">
